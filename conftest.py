@@ -13,7 +13,7 @@ def driver1():
     # options.add_argument("--headless")  # uncomment for headless runs
     driver = webdriver.Chrome(options=options)
     yield driver
-    time.sleep(2)
+    time.sleep(3894)
     driver.quit()
 
 
