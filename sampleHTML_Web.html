@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Self-Healing Login (Click Based)</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 30px;
+    }
+    input {
+      padding: 6px;
+      width: 220px;
+      display: block;
+      margin-bottom: 10px;
+    }
+    button {
+      padding: 8px 18px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+<h2>Authentication Page</h2>
+
+<div id="loginForm"></div>
+
+<script>
+  let mode = "login"; // initial state
+
+  function renderForm() {
+    const form = document.getElementById("loginForm");
+    form.innerHTML = ""; // DESTROY DOM
+
+    // Username
+    const username = document.createElement("input");
+    username.type = "text";
+    username.placeholder = "Username";
+    username.id = "user-" + Math.random().toString(36).substring(2, 7);
+
+    // Password
+    const password = document.createElement("input");
+    password.type = "password";
+    password.placeholder = "Password";
+    password.id = "pass-" + Math.random().toString(36).substring(2, 7);
+
+    // Button (new DOM every time)
+    const button = document.createElement("button");
+    button.className = "auth-btn-" + Math.floor(Math.random() * 100);
+    button.setAttribute("data-ts", Date.now());
+
+    if (mode === "login") {
+      button.textContent = "Login";
+      button.id = "login-" + Math.random().toString(36).substring(2, 6);
+    } else {
+      button.textContent = "Sign In";
+      button.id = "signin-" + Math.random().toString(36).substring(2, 6);
+    }
+
+    button.onclick = function () {
+      // Toggle mode on click
+      mode = mode === "login" ? "signin" : "login";
+      renderForm(); // RE-RENDER DOM
+    };
+
+    // Render
+    form.appendChild(username);
+    form.appendChild(password);
+    form.appendChild(document.createElement("br"));
+    form.appendChild(button);
+  }
+
+  // Initial render
+  renderForm();
+</script>
+
+</body>
+</html>
